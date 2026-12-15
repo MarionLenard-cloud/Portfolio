@@ -39,5 +39,21 @@
 			
 			<input type="submit" value="Login">
 		</form>
+
+        <p id="response"></p>
+
+        <script>
+            document.querySelector('form').addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent form submission
+
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+
+                // Display the submitted data
+                const response = `Name: ${name}<br>Email: ${email}<br>Message: ${message}`;
+                document.getElementById('response').innerHTML = response;
+            });
+        </script>
 	</body>
 </html>
